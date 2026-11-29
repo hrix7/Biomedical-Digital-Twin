@@ -106,6 +106,17 @@ def calibration_residuals(observed,predicted):
                 method='Calibration observations only, after fitting. Lag-1 adjacent centered products divided by total centered sum of squares; null for constant residuals. Descriptive diagnostic, not an independence/normality test or permission to bootstrap; no holdout fitting or statistical uncertainty claim.')
 
 
+def calibration_residual_segments(observed,predicted):
+    calibration_residuals(observed,predicted)
+    cut=len(observed)//2
+    segments=[]
+    if cut:
+        for start,end in ((0,cut),(cut,len(observed))):
+            segments.append(dict(start_index=start,end_index_exclusive=end,
+                                 **calibration_residuals(observed[start:end],predicted[start:end])))
+    return dict(segments=segments,method='Fixed first/second calibration halves, with odd extra sample in second half; indices are calibration-only, zero-based and end-exclusive. No refit or data-driven split. Fewer than two samples gives no segments. Descriptive drift diagnostic, not a stationarity test, confidence interval or holdout selection.')
+
+
 def calibration_bias_probe(inflow,observed,config):
     cases=[]
     for bias in (-1.0,0.0,1.0):
@@ -190,6 +201,7 @@ def run(config):
                       calibration_grid=[dict(rmse_mmHg=e,R=rr,C=cc) for e,rr,cc in grid],
                       calibration_profiles=calibration_profiles(grid),
                       calibration_residual_diagnostics=calibration_residuals(observed[:cut],predicted[:cut]),
+                      calibration_residual_segments=calibration_residual_segments(observed[:cut],predicted[:cut]),
                       calibration_bias_probe=calibration_bias_probe(inflow[:cut],observed[:cut],config),
                       calibration_runner_up_gap_mmHg=grid[1][0]-loss if len(grid)>1 else None,
                       calibration_best_on_grid_boundary=dict(R=r in (min(config['resistance_grid']),max(config['resistance_grid'])),C=c in (min(config['compliance_grid']),max(config['compliance_grid']))) ,

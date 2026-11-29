@@ -8,3 +8,6 @@ Code and generated synthetic artifacts are released under the repository MIT lic
 
 
 November 28 diagnostic extension: Calibration-only observed-minus-predicted mean, RMSE and centered lag-1 ratio; stable scaled computation and explicit constant-residual null. This exposes assumptions before resampling; no normality/independence test, confidence interval or holdout fitting. Existing primary generator, seeds and detector/model settings are unchanged.
+
+
+November 29 extension: Predeclared first/second calibration halves reveal descriptive residual changes without refitting or inspecting holdout observations. Odd extra sample belongs to second half; single-sample calibration has no segments. No stationarity test or resampling authorization. Primary generator, model/detector settings and seeds unchanged.

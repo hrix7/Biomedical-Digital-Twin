@@ -214,6 +214,29 @@ Generated from `config.json` by `pipeline.py`. Metrics are computed, never hand-
     "rmse_mmHg": 1.0474004766192089,
     "samples": 300
   },
+  "calibration_residual_segments": {
+    "method": "Fixed first/second calibration halves, with odd extra sample in second half; indices are calibration-only, zero-based and end-exclusive. No refit or data-driven split. Fewer than two samples gives no segments. Descriptive drift diagnostic, not a stationarity test, confidence interval or holdout selection.",
+    "segments": [
+      {
+        "centered_lag1_ratio": -0.032621178379533426,
+        "end_index_exclusive": 150,
+        "mean_observed_minus_predicted_mmHg": -0.1452688205251679,
+        "method": "Calibration observations only, after fitting. Lag-1 adjacent centered products divided by total centered sum of squares; null for constant residuals. Descriptive diagnostic, not an independence/normality test or permission to bootstrap; no holdout fitting or statistical uncertainty claim.",
+        "rmse_mmHg": 1.0745886988881812,
+        "samples": 150,
+        "start_index": 0
+      },
+      {
+        "centered_lag1_ratio": -0.10423630798470485,
+        "end_index_exclusive": 300,
+        "mean_observed_minus_predicted_mmHg": -0.06015293105853887,
+        "method": "Calibration observations only, after fitting. Lag-1 adjacent centered products divided by total centered sum of squares; null for constant residuals. Descriptive diagnostic, not an independence/normality test or permission to bootstrap; no holdout fitting or statistical uncertainty claim.",
+        "rmse_mmHg": 1.0194874423287896,
+        "samples": 150,
+        "start_index": 150
+      }
+    ]
+  },
   "calibration_rmse_mmHg": 1.0474004766192089,
   "calibration_runner_up_gap_mmHg": 0.37429110140876576,
   "estimated_C": 1.5,
@@ -836,22 +859,22 @@ Generated from `config.json` by `pipeline.py`. Metrics are computed, never hand-
   "ramp_forcing_probe": {
     "cases": [
       {
-        "absolute_endpoint_error_mmHg": 0.9731171367997717,
-        "analytic_endpoint_mmHg": 70.966512927195,
+        "absolute_endpoint_error_mmHg": 0.9731171367997575,
+        "analytic_endpoint_mmHg": 70.96651292719498,
         "dt_seconds": 0.08,
         "endpoint_mmHg": 69.99339579039523,
         "samples": 25
       },
       {
-        "absolute_endpoint_error_mmHg": 0.4847698527549653,
-        "analytic_endpoint_mmHg": 70.966512927195,
+        "absolute_endpoint_error_mmHg": 0.4847698527549511,
+        "analytic_endpoint_mmHg": 70.96651292719498,
         "dt_seconds": 0.04,
         "endpoint_mmHg": 70.48174307444003,
         "samples": 50
       },
       {
-        "absolute_endpoint_error_mmHg": 0.24193772814385284,
-        "analytic_endpoint_mmHg": 70.966512927195,
+        "absolute_endpoint_error_mmHg": 0.24193772814383863,
+        "analytic_endpoint_mmHg": 70.96651292719498,
         "dt_seconds": 0.02,
         "endpoint_mmHg": 70.72457519905115,
         "samples": 100
@@ -871,4 +894,4 @@ Generated from `config.json` by `pipeline.py`. Metrics are computed, never hand-
 }
 ```
 
-Result SHA-256: `817338a8954a3067af3eb35371bc98ed62eab7bee50a5c230355fb86fc11a2e1`
+Result SHA-256: `1c1cedc3b97b41762695f482f21f49ba73ee1e15cccc68133afcc79d12841596`

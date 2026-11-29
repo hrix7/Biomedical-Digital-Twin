@@ -78,3 +78,13 @@ Calibration residual diagnostics. Calibration-only observed-minus-predicted mean
 
 1. Review these conditional diagnostics before expanding experiments; keep descriptive scenarios separate from statistical uncertainty.
 2. Review exact public release/terms/checksums and participant mapping before real-data integration.
+
+
+## Completed — 2026-11-29
+
+Calibration residual segments. Predeclared first/second calibration halves reveal descriptive residual changes without refitting or inspecting holdout observations. Odd extra sample belongs to second half; single-sample calibration has no segments. No stationarity test or resampling authorization.
+
+## Next ordered work
+
+1. Review conditional strata and failure patterns before changing methods; avoid selecting favorable scenarios.
+2. Review exact public-data release/terms/checksums/participant mapping before integration.

@@ -94,3 +94,10 @@ Pre-push evidence: 39 full-suite tests passed; pipeline generation and independe
 Predeclared first/second calibration halves reveal descriptive residual changes without refitting or inspecting holdout observations. Odd extra sample belongs to second half; single-sample calibration has no segments. No stationarity test or resampling authorization. Independent boundary/oracle tests added. Actual full-suite/artifact validation recorded below before publication.
 
 Pre-push evidence: 41 full-suite tests passed, pipeline generation and independent --verify passed, git diff --check passed. Primary generated data bytes unchanged; platform floating-point differences in diagnostics remain distinct from source changes.
+
+
+## 2026-11-30 — Validate direct calibration grid domain
+
+Direct calibration_grid calls now reject duplicate/nonpositive/nonfinite/boolean grids, invalid timesteps and ambiguous observation types before ranking. Configuration validation remains independent; unique positive tuple/list grids are supported. Independent analytic/boundary tests added. Full-suite and artifact validation recorded before publication.
+
+Pre-push validation: 44 full tests passed; pipeline generation and independent --verify passed; git diff --check passed. Primary generated data bytes unchanged.

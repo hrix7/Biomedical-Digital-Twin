@@ -73,10 +73,15 @@ def rmse(a,b):
     return scale*math.sqrt(mean([(v/scale)**2 for v in errors])) if scale else 0.0
 
 def calibration_grid(inflow, observed, config):
-    if not inflow or len(inflow)!=len(observed) or any(not math.isfinite(v) for v in list(inflow)+list(observed)):
+    numeric=lambda v:not isinstance(v,bool) and isinstance(v,(int,float)) and math.isfinite(v)
+    if not inflow or len(inflow)!=len(observed) or any(not numeric(v) for v in list(inflow)+list(observed)):
         raise ValueError('finite equal nonempty calibration vectors required')
-    if not config['resistance_grid'] or not config['compliance_grid']:
-        raise ValueError('nonempty parameter grids required')
+    if not numeric(config['dt_seconds']) or config['dt_seconds']<=0:
+        raise ValueError('finite positive calibration timestep required')
+    for key in ('resistance_grid','compliance_grid'):
+        grid=config[key]
+        if not isinstance(grid,(list,tuple)) or not grid or any(not numeric(v) or v<=0 for v in grid) or len(set(grid))!=len(grid):
+            raise ValueError('unique finite positive calibration parameter grids required')
     candidates = [(rmse(simulate(r,c,inflow,config['dt_seconds']),observed),r,c)
                   for r in config['resistance_grid'] for c in config['compliance_grid']]
     return sorted(candidates)

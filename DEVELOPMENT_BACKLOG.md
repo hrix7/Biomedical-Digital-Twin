@@ -88,3 +88,13 @@ Calibration residual segments. Predeclared first/second calibration halves revea
 
 1. Review conditional strata and failure patterns before changing methods; avoid selecting favorable scenarios.
 2. Review exact public-data release/terms/checksums/participant mapping before integration.
+
+
+## Completed — 2026-11-30
+
+Validate direct calibration grid domain. Direct calibration_grid calls now reject duplicate/nonpositive/nonfinite/boolean grids, invalid timesteps and ambiguous observation types before ranking. Configuration validation remains independent; unique positive tuple/list grids are supported.
+
+## Current ordered next work
+
+1. Review numerical-domain and residual/model-mismatch limits before expanding scenarios.
+2. Review exact public release/terms/checksums and participant mapping before real-data ingestion.

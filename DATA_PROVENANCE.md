@@ -11,3 +11,6 @@ November 28 diagnostic extension: Calibration-only observed-minus-predicted mean
 
 
 November 29 extension: Predeclared first/second calibration halves reveal descriptive residual changes without refitting or inspecting holdout observations. Odd extra sample belongs to second half; single-sample calibration has no segments. No stationarity test or resampling authorization. Primary generator, model/detector settings and seeds unchanged.
+
+
+November 30 numerical correction: Direct calibration_grid calls now reject duplicate/nonpositive/nonfinite/boolean grids, invalid timesteps and ambiguous observation types before ranking. Configuration validation remains independent; unique positive tuple/list grids are supported. Generator inputs, primary data and predeclared seeds remain unchanged.

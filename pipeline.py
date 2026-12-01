@@ -129,6 +129,18 @@ def calibration_bias_probe(inflow,observed,config):
         cases.append(dict(offset_mmHg=bias,estimated_R=r,estimated_C=c,calibration_rmse_mmHg=loss))
     return dict(cases=cases,method='Predeclared additive calibration-observation offsets -1, 0, +1 mmHg; refit the same finite grid using calibration inputs only. A systematic-bias sensitivity probe, not bootstrap uncertainty, a confidence region or patient sensor validation. Holdout observations do not select parameters.')
 
+def omitted_venous_pressure_probe(inflow,config):
+    cut=config['calibration_samples'];cases=[]
+    for venous in (0.0,5.0,10.0):
+        # P = Pv + U, with C*dU/dt = Q-U/R and U(0)=80-Pv.
+        truth=[v+venous for v in simulate(config['true_R'],config['true_C'],inflow,config['dt_seconds'],initial=80-venous)]
+        loss,r,c=calibration_grid(inflow[:cut],truth[:cut],config)[0]
+        prediction=simulate(r,c,inflow,config['dt_seconds'])
+        cases.append(dict(venous_pressure_mmHg=venous,estimated_R=r,estimated_C=c,calibration_rmse_mmHg=loss,
+                          holdout_rmse_mmHg=rmse(prediction[cut:],truth[cut:])))
+    return dict(cases=cases,method='Noiseless separate mismatch probe: predeclared constant Pv=0/5/10 mmHg in C*dP/dt=Q-(P-Pv)/R, same initial absolute P=80. Fit zero-Pv model on calibration samples only; untouched forward holdout evaluation. Teaching values, not patient venous-pressure estimates or clinical calibration. Primary noise stream unchanged.')
+
+
 def calibrate(inflow, observed, config):
     return calibration_grid(inflow,observed,config)[0]
 
@@ -208,6 +220,7 @@ def run(config):
                       calibration_residual_diagnostics=calibration_residuals(observed[:cut],predicted[:cut]),
                       calibration_residual_segments=calibration_residual_segments(observed[:cut],predicted[:cut]),
                       calibration_bias_probe=calibration_bias_probe(inflow[:cut],observed[:cut],config),
+                      omitted_venous_pressure_probe=omitted_venous_pressure_probe(inflow,config),
                       calibration_runner_up_gap_mmHg=grid[1][0]-loss if len(grid)>1 else None,
                       calibration_best_on_grid_boundary=dict(R=r in (min(config['resistance_grid']),max(config['resistance_grid'])),C=c in (min(config['compliance_grid']),max(config['compliance_grid']))) ,
                       grid_interpretation='Calibration-only loss surface, not a confidence region or proof of identifiability; holdout values do not select parameters.',

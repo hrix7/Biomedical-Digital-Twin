@@ -14,3 +14,6 @@ November 29 extension: Predeclared first/second calibration halves reveal descri
 
 
 November 30 numerical correction: Direct calibration_grid calls now reject duplicate/nonpositive/nonfinite/boolean grids, invalid timesteps and ambiguous observation types before ranking. Configuration validation remains independent; unique positive tuple/list grids are supported. Generator inputs, primary data and predeclared seeds remain unchanged.
+
+
+December 1 method extension: Separate noiseless predeclared Pv=0/5/10 mmHg generator using C*dP/dt=Q-(P-Pv)/R and fixed initial absolute pressure 80. Fit the original zero-Pv finite grid on calibration only, evaluate untouched forward holdout. Teaching mismatch, not patient estimates or clinical validation; primary RNG unchanged. Primary generated inputs and source seeds unchanged.

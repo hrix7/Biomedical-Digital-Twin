@@ -98,3 +98,13 @@ Validate direct calibration grid domain. Direct calibration_grid calls now rejec
 
 1. Review numerical-domain and residual/model-mismatch limits before expanding scenarios.
 2. Review exact public release/terms/checksums and participant mapping before real-data ingestion.
+
+
+## Completed — 2026-12-01
+
+Omitted venous pressure mismatch. Separate noiseless predeclared Pv=0/5/10 mmHg generator using C*dP/dt=Q-(P-Pv)/R and fixed initial absolute pressure 80. Fit the original zero-Pv finite grid on calibration only, evaluate untouched forward holdout. Teaching mismatch, not patient estimates or clinical validation; primary RNG unchanged.
+
+## Next ordered work
+
+1. Review these fixed comparisons and model assumptions before expanding methods.
+2. Review exact public release/terms/checksums and participant mapping before real-data integration.

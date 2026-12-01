@@ -856,25 +856,51 @@ Generated from `config.json` by `pipeline.py`. Metrics are computed, never hand-
   "holdout_rmse_vs_observed_mmHg": 0.9798338973871291,
   "holdout_rmse_vs_synthetic_truth_mmHg": 0.0,
   "interpretation": "Synthetic parameter recovery within the same generating model; no patient-specific or clinical validation.",
+  "omitted_venous_pressure_probe": {
+    "cases": [
+      {
+        "calibration_rmse_mmHg": 0.0,
+        "estimated_C": 1.5,
+        "estimated_R": 1.2,
+        "holdout_rmse_mmHg": 0.0,
+        "venous_pressure_mmHg": 0.0
+      },
+      {
+        "calibration_rmse_mmHg": 3.459491081655521,
+        "estimated_C": 1.25,
+        "estimated_R": 1.2,
+        "holdout_rmse_mmHg": 5.0029841350441355,
+        "venous_pressure_mmHg": 5.0
+      },
+      {
+        "calibration_rmse_mmHg": 2.3593525445778156,
+        "estimated_C": 2,
+        "estimated_R": 1.4,
+        "holdout_rmse_mmHg": 5.125814046748374,
+        "venous_pressure_mmHg": 10.0
+      }
+    ],
+    "method": "Noiseless separate mismatch probe: predeclared constant Pv=0/5/10 mmHg in C*dP/dt=Q-(P-Pv)/R, same initial absolute P=80. Fit zero-Pv model on calibration samples only; untouched forward holdout evaluation. Teaching values, not patient venous-pressure estimates or clinical calibration. Primary noise stream unchanged."
+  },
   "ramp_forcing_probe": {
     "cases": [
       {
-        "absolute_endpoint_error_mmHg": 0.9731171367997717,
-        "analytic_endpoint_mmHg": 70.966512927195,
+        "absolute_endpoint_error_mmHg": 0.9731171367997575,
+        "analytic_endpoint_mmHg": 70.96651292719498,
         "dt_seconds": 0.08,
         "endpoint_mmHg": 69.99339579039523,
         "samples": 25
       },
       {
-        "absolute_endpoint_error_mmHg": 0.4847698527549653,
-        "analytic_endpoint_mmHg": 70.966512927195,
+        "absolute_endpoint_error_mmHg": 0.4847698527549511,
+        "analytic_endpoint_mmHg": 70.96651292719498,
         "dt_seconds": 0.04,
         "endpoint_mmHg": 70.48174307444003,
         "samples": 50
       },
       {
-        "absolute_endpoint_error_mmHg": 0.24193772814385284,
-        "analytic_endpoint_mmHg": 70.966512927195,
+        "absolute_endpoint_error_mmHg": 0.24193772814383863,
+        "analytic_endpoint_mmHg": 70.96651292719498,
         "dt_seconds": 0.02,
         "endpoint_mmHg": 70.72457519905115,
         "samples": 100
@@ -894,4 +920,4 @@ Generated from `config.json` by `pipeline.py`. Metrics are computed, never hand-
 }
 ```
 
-Result SHA-256: `e55e45f7ef32c185db7d08882eb2f31e285fbf5e156d792cd5033270735134b7`
+Result SHA-256: `4bef198239af87a0745fa11fd96c3b4c006d072125c3be9adf2d3a3d360dc9eb`

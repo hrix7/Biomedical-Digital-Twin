@@ -101,3 +101,10 @@ Pre-push evidence: 41 full-suite tests passed, pipeline generation and independe
 Direct calibration_grid calls now reject duplicate/nonpositive/nonfinite/boolean grids, invalid timesteps and ambiguous observation types before ranking. Configuration validation remains independent; unique positive tuple/list grids are supported. Independent analytic/boundary tests added. Full-suite and artifact validation recorded before publication.
 
 Pre-push validation: 44 full tests passed; pipeline generation and independent --verify passed; git diff --check passed. Primary generated data bytes unchanged.
+
+
+## 2026-12-01 — Omitted venous pressure mismatch
+
+Separate noiseless predeclared Pv=0/5/10 mmHg generator using C*dP/dt=Q-(P-Pv)/R and fixed initial absolute pressure 80. Fit the original zero-Pv finite grid on calibration only, evaluate untouched forward holdout. Teaching mismatch, not patient estimates or clinical validation; primary RNG unchanged. Independent analytic/oracle and boundary tests added. Full-suite/artifact evidence recorded before publication.
+
+Pre-push evidence: 45 full-suite tests passed, pipeline generation and independent --verify passed, git diff --check passed. Primary generated input bytes unchanged.

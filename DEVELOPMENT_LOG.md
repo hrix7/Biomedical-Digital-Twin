@@ -108,3 +108,11 @@ Pre-push validation: 44 full tests passed; pipeline generation and independent -
 Separate noiseless predeclared Pv=0/5/10 mmHg generator using C*dP/dt=Q-(P-Pv)/R and fixed initial absolute pressure 80. Fit the original zero-Pv finite grid on calibration only, evaluate untouched forward holdout. Teaching mismatch, not patient estimates or clinical validation; primary RNG unchanged. Independent analytic/oracle and boundary tests added. Full-suite/artifact evidence recorded before publication.
 
 Pre-push evidence: 45 full-suite tests passed, pipeline generation and independent --verify passed, git diff --check passed. Primary generated input bytes unchanged.
+
+## 2026-12-02
+
+RMSE rejects boolean/nonnumeric measurements consistently with calibration residual inputs; scale-safe finite loss retained.
+
+Next: retain predeclared comparisons; verify public release provenance before data integration.
+
+Validation: 46 full-suite tests passed before publication; pipeline generation and independent --verify passed. Scoped diff and whitespace checks passed. Workflows unchanged; existing workflow policy tests passed. No real patient data, holdout tuning or clinical claims.

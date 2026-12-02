@@ -64,7 +64,7 @@ def simulate(resistance, compliance, inflow, dt, initial=80):
 def rmse(a,b):
     if len(a) != len(b) or not a:
         raise ValueError('equal nonempty vectors required')
-    if any(not math.isfinite(v) for v in list(a)+list(b)):
+    if any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in list(a)+list(b)):
         raise ValueError('loss vectors must be finite')
     errors=[abs(x-y) for x,y in zip(a,b)]
     if any(not math.isfinite(v) for v in errors):

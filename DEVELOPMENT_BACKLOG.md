@@ -108,3 +108,9 @@ Omitted venous pressure mismatch. Separate noiseless predeclared Pv=0/5/10 mmHg 
 
 1. Review these fixed comparisons and model assumptions before expanding methods.
 2. Review exact public release/terms/checksums and participant mapping before real-data integration.
+
+## 2026-12-02
+
+RMSE rejects boolean/nonnumeric measurements consistently with calibration residual inputs; scale-safe finite loss retained.
+
+Next: retain predeclared comparisons; verify public release provenance before data integration.

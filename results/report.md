@@ -885,22 +885,22 @@ Generated from `config.json` by `pipeline.py`. Metrics are computed, never hand-
   "ramp_forcing_probe": {
     "cases": [
       {
-        "absolute_endpoint_error_mmHg": 0.9731171367997575,
-        "analytic_endpoint_mmHg": 70.96651292719498,
+        "absolute_endpoint_error_mmHg": 0.9731171367997717,
+        "analytic_endpoint_mmHg": 70.966512927195,
         "dt_seconds": 0.08,
         "endpoint_mmHg": 69.99339579039523,
         "samples": 25
       },
       {
-        "absolute_endpoint_error_mmHg": 0.4847698527549511,
-        "analytic_endpoint_mmHg": 70.96651292719498,
+        "absolute_endpoint_error_mmHg": 0.4847698527549653,
+        "analytic_endpoint_mmHg": 70.966512927195,
         "dt_seconds": 0.04,
         "endpoint_mmHg": 70.48174307444003,
         "samples": 50
       },
       {
-        "absolute_endpoint_error_mmHg": 0.24193772814383863,
-        "analytic_endpoint_mmHg": 70.96651292719498,
+        "absolute_endpoint_error_mmHg": 0.24193772814385284,
+        "analytic_endpoint_mmHg": 70.966512927195,
         "dt_seconds": 0.02,
         "endpoint_mmHg": 70.72457519905115,
         "samples": 100
@@ -920,4 +920,4 @@ Generated from `config.json` by `pipeline.py`. Metrics are computed, never hand-
 }
 ```
 
-Result SHA-256: `4bef198239af87a0745fa11fd96c3b4c006d072125c3be9adf2d3a3d360dc9eb`
+Result SHA-256: `6eb438cc0f0899bf455f3521ea21d64136e67f64602f32ea1933a8e76ab6ad93`

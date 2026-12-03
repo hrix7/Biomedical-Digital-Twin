@@ -17,3 +17,9 @@ November 30 numerical correction: Direct calibration_grid calls now reject dupli
 
 
 December 1 method extension: Separate noiseless predeclared Pv=0/5/10 mmHg generator using C*dP/dt=Q-(P-Pv)/R and fixed initial absolute pressure 80. Fit the original zero-Pv finite grid on calibration only, evaluate untouched forward holdout. Teaching mismatch, not patient estimates or clinical validation; primary RNG unchanged. Primary generated inputs and source seeds unchanged.
+
+## 2026-12-03
+
+Expose all exactly tied calibration-grid minimizers with deterministic ordering. No near-tie tolerance, confidence region or change to the original selected fit. Primary synthetic generators/seeds unchanged.
+
+Next: review model assumptions and documented public release provenance before integration.

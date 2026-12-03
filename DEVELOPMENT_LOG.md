@@ -116,3 +116,11 @@ RMSE rejects boolean/nonnumeric measurements consistently with calibration resid
 Next: retain predeclared comparisons; verify public release provenance before data integration.
 
 Validation: 46 full-suite tests passed before publication; pipeline generation and independent --verify passed. Scoped diff and whitespace checks passed. Workflows unchanged; existing workflow policy tests passed. No real patient data, holdout tuning or clinical claims.
+
+## 2026-12-03
+
+Expose all exactly tied calibration-grid minimizers with deterministic ordering. No near-tie tolerance, confidence region or change to the original selected fit. Primary synthetic generators/seeds unchanged.
+
+Next: review model assumptions and documented public release provenance before integration.
+
+Validation: 47 full-suite tests passed before publication. Generated artifacts and independent pipeline --verify matched; new analytic regression fixture passed. Scoped diff/whitespace checks and existing workflow policy tests passed. Workflows, action pins and permissions unchanged. No patient data, paid resources, tuning on holdout data or clinical validation claim.

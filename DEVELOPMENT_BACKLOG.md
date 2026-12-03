@@ -114,3 +114,9 @@ Omitted venous pressure mismatch. Separate noiseless predeclared Pv=0/5/10 mmHg 
 RMSE rejects boolean/nonnumeric measurements consistently with calibration residual inputs; scale-safe finite loss retained.
 
 Next: retain predeclared comparisons; verify public release provenance before data integration.
+
+## 2026-12-03
+
+Expose all exactly tied calibration-grid minimizers with deterministic ordering. No near-tie tolerance, confidence region or change to the original selected fit. Primary synthetic generators/seeds unchanged.
+
+Next: review model assumptions and documented public release provenance before integration.

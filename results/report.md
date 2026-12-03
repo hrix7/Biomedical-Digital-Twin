@@ -34,6 +34,16 @@ Generated from `config.json` by `pipeline.py`. Metrics are computed, never hand-
     ],
     "method": "Predeclared additive calibration-observation offsets -1, 0, +1 mmHg; refit the same finite grid using calibration inputs only. A systematic-bias sensitivity probe, not bootstrap uncertainty, a confidence region or patient sensor validation. Holdout observations do not select parameters."
   },
+  "calibration_exact_minimizers": {
+    "count": 1,
+    "method": "All exactly equal minimum-loss grid pairs; no tolerance, interpolation, confidence region or holdout selection. Existing deterministic first-pair fit unchanged.",
+    "parameter_pairs": [
+      {
+        "C": 1.5,
+        "R": 1.2
+      }
+    ]
+  },
   "calibration_grid": [
     {
       "C": 1.5,
@@ -885,22 +895,22 @@ Generated from `config.json` by `pipeline.py`. Metrics are computed, never hand-
   "ramp_forcing_probe": {
     "cases": [
       {
-        "absolute_endpoint_error_mmHg": 0.9731171367997717,
-        "analytic_endpoint_mmHg": 70.966512927195,
+        "absolute_endpoint_error_mmHg": 0.9731171367997575,
+        "analytic_endpoint_mmHg": 70.96651292719498,
         "dt_seconds": 0.08,
         "endpoint_mmHg": 69.99339579039523,
         "samples": 25
       },
       {
-        "absolute_endpoint_error_mmHg": 0.4847698527549653,
-        "analytic_endpoint_mmHg": 70.966512927195,
+        "absolute_endpoint_error_mmHg": 0.4847698527549511,
+        "analytic_endpoint_mmHg": 70.96651292719498,
         "dt_seconds": 0.04,
         "endpoint_mmHg": 70.48174307444003,
         "samples": 50
       },
       {
-        "absolute_endpoint_error_mmHg": 0.24193772814385284,
-        "analytic_endpoint_mmHg": 70.966512927195,
+        "absolute_endpoint_error_mmHg": 0.24193772814383863,
+        "analytic_endpoint_mmHg": 70.96651292719498,
         "dt_seconds": 0.02,
         "endpoint_mmHg": 70.72457519905115,
         "samples": 100
@@ -920,4 +930,4 @@ Generated from `config.json` by `pipeline.py`. Metrics are computed, never hand-
 }
 ```
 
-Result SHA-256: `45e3dacc674fde2ef0eb15fb306004df69d589d02d4486aebd27cb3a728b96fd`
+Result SHA-256: `33d02d7782e05c4b6de8b4c59621251718ee489387f73a3ec8e9a310d7ed7a84`

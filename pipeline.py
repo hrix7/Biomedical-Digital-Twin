@@ -94,6 +94,14 @@ def calibration_profiles(grid):
     if len({(row[1],row[2]) for row in grid})!=len(grid):raise ValueError('unique parameter pairs required')
     return {key:[dict(value=v,minimum_rmse_mmHg=min(row[0] for row in grid if row[index]==v)) for v in sorted({row[index] for row in grid})] for key,index in [('R',1),('C',2)]}
 
+
+def exact_grid_minimizers(grid):
+    calibration_profiles(grid)  # reuse the validated finite unique-pair contract
+    best=min(row[0] for row in grid)
+    pairs=sorted((r,c) for loss,r,c in grid if loss==best)
+    return dict(count=len(pairs),parameter_pairs=[dict(R=r,C=c) for r,c in pairs],
+                method='All exactly equal minimum-loss grid pairs; no tolerance, interpolation, confidence region or holdout selection. Existing deterministic first-pair fit unchanged.')
+
 def calibration_residuals(observed,predicted):
     if len(observed)!=len(predicted) or not observed:
         raise ValueError('equal nonempty residual vectors required')
@@ -216,7 +224,7 @@ def run(config):
                       baseline_holdout_rmse_mmHg=rmse(baseline[cut:],clean[cut:]),
                       sensitivity=sensitivity,
                       calibration_grid=[dict(rmse_mmHg=e,R=rr,C=cc) for e,rr,cc in grid],
-                      calibration_profiles=calibration_profiles(grid),
+                      calibration_profiles=calibration_profiles(grid),calibration_exact_minimizers=exact_grid_minimizers(grid),
                       calibration_residual_diagnostics=calibration_residuals(observed[:cut],predicted[:cut]),
                       calibration_residual_segments=calibration_residual_segments(observed[:cut],predicted[:cut]),
                       calibration_bias_probe=calibration_bias_probe(inflow[:cut],observed[:cut],config),

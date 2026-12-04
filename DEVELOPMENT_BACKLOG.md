@@ -120,3 +120,9 @@ Next: retain predeclared comparisons; verify public release provenance before da
 Expose all exactly tied calibration-grid minimizers with deterministic ordering. No near-tie tolerance, confidence region or change to the original selected fit. Primary synthetic generators/seeds unchanged.
 
 Next: review model assumptions and documented public release provenance before integration.
+
+## 2026-12-04
+
+Use exponent-scaled products for ramp and constant-flow contributions before multiplication underflows. Independent decimal/leading-term fixtures preserve tiny but representable pressures. Time/time-constant ratio underflow remains a numerical-domain limitation; no claim of arbitrary-precision simulation.
+
+Next: continue meaningful numerical/model checks and reviewed public-data prerequisites; no parameter/seed churn.

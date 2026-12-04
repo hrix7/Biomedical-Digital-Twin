@@ -23,3 +23,5 @@ December 1 method extension: Separate noiseless predeclared Pv=0/5/10 mmHg gener
 Expose all exactly tied calibration-grid minimizers with deterministic ordering. No near-tie tolerance, confidence region or change to the original selected fit. Primary synthetic generators/seeds unchanged.
 
 Next: review model assumptions and documented public release provenance before integration.
+
+December 4: Tiny ramp/constant-flow contributions use scaled products before intermediate underflow. This improves finite arithmetic, not physical/clinical validity. Extremely small time/tau ratios that themselves underflow remain unsupported.

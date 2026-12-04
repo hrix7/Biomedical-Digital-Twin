@@ -124,3 +124,11 @@ Expose all exactly tied calibration-grid minimizers with deterministic ordering.
 Next: review model assumptions and documented public release provenance before integration.
 
 Validation: 47 full-suite tests passed before publication. Generated artifacts and independent pipeline --verify matched; new analytic regression fixture passed. Scoped diff/whitespace checks and existing workflow policy tests passed. Workflows, action pins and permissions unchanged. No patient data, paid resources, tuning on holdout data or clinical validation claim.
+
+## 2026-12-04
+
+Use exponent-scaled products for ramp and constant-flow contributions before multiplication underflows. Independent decimal/leading-term fixtures preserve tiny but representable pressures. Time/time-constant ratio underflow remains a numerical-domain limitation; no claim of arbitrary-precision simulation.
+
+Next: continue meaningful numerical/model checks and reviewed public-data prerequisites; no parameter/seed churn.
+
+Validation: 49 full tests passed, including the new independent regression fixture(s). Pipeline generation and independent --verify passed before publication. Scoped source/test diff and whitespace checks passed; existing workflow policy tests passed. Workflows/pins/permissions unchanged. No seeds, scientific acceptance criteria, primary data or holdout sets changed; no clinical claim.

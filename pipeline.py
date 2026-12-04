@@ -170,8 +170,12 @@ def ramp_pressure(time,resistance,compliance,initial=80,q0=20,slope=30):
     tau=resistance*compliance;gain=-math.expm1(-time/tau)
     x=time/tau
     # Stable integral of ramp forcing: avoid subtracting nearly equal times.
-    lag=time-tau*gain if abs(x)>=1e-3 else time*x*(.5+x*(-1/6+x*(1/24+x*(-1/120+x/720))))
-    result=initial*math.exp(-x)+resistance*(q0*gain+slope*lag)
+    if abs(x)>=1e-3:
+        ramp=finite_product(resistance,slope,time-tau*gain)
+    else:
+        polynomial=.5+x*(-1/6+x*(1/24+x*(-1/120+x/720)))
+        ramp=finite_product(resistance,slope,time,x,polynomial)
+    result=initial*math.exp(-x)+finite_product(resistance,q0,gain)+ramp
     if not math.isfinite(result):raise ValueError('representable analytic pressure required')
     return result
 

@@ -26,16 +26,29 @@ def table(rows):
 def mean(xs):
     return statistics.mean(xs)
 
-def finite_product(*values):
+def finite_product(*values, divisor=1.0):
     # Exponent-scaled multiplication avoids intermediate overflow AND underflow.
+    if isinstance(divisor,bool) or not isinstance(divisor,(int,float)) or not math.isfinite(divisor) or divisor<=0:
+        raise ValueError("finite positive divisor required")
     mantissa=1.0;exponent=0
     for value in values:
         if not math.isfinite(value):raise ValueError('finite factors required')
         fraction,power=math.frexp(value);mantissa*=fraction;exponent+=power
+    if divisor!=1:
+        fraction,power=math.frexp(divisor);mantissa/=fraction;exponent-=power
     try:result=math.ldexp(mantissa,exponent)
     except OverflowError:raise ValueError('product must be representable') from None
     if not math.isfinite(result):raise ValueError('product must be finite')
     return result
+
+
+def small_step_factors(x):
+    # Entire functions (1-exp(-x))/x and (x-1+exp(-x))/x**2.
+    # Degree-four Taylor truncation error below 3e-18 on [0, 1e-3); limits retained at x=0.
+    if not math.isfinite(x) or not 0<=x<1e-3:
+        raise ValueError('small nonnegative dimensionless timestep required')
+    return (1+x*(-.5+x*(1/6+x*(-1/24+x/120))),
+            .5+x*(-1/6+x*(1/24+x*(-1/120+x/720))))
 
 def simulate(resistance, compliance, inflow, dt, initial=80):
     if any(not math.isfinite(x) or x <= 0 for x in (resistance, compliance, dt)):
@@ -50,12 +63,15 @@ def simulate(resistance, compliance, inflow, dt, initial=80):
     decay = math.exp(exponent)
     # expm1 retains the inflow contribution when exp(exponent) rounds to 1.
     inflow_gain = -math.expm1(exponent)
+    x=-exponent
+    factor=small_step_factors(x)[0] if x<1e-3 else None
     pressure = initial
     values = []
     for flow in inflow:
         if not math.isfinite(flow):
             raise ValueError('inflow samples must be finite')
-        pressure = pressure*decay + finite_product(resistance,flow,inflow_gain)
+        drive=finite_product(flow,dt,factor,divisor=compliance) if factor is not None else finite_product(resistance,flow,inflow_gain)
+        pressure = pressure*decay + drive
         if not math.isfinite(pressure):
             raise ValueError('pressure overflowed; use representable inputs')
         values.append(pressure)
@@ -170,12 +186,14 @@ def ramp_pressure(time,resistance,compliance,initial=80,q0=20,slope=30):
     tau=resistance*compliance;gain=-math.expm1(-time/tau)
     x=time/tau
     # Stable integral of ramp forcing: avoid subtracting nearly equal times.
-    if abs(x)>=1e-3:
+    if x>=1e-3:
         ramp=finite_product(resistance,slope,time-tau*gain)
+        constant=finite_product(resistance,q0,gain)
     else:
-        polynomial=.5+x*(-1/6+x*(1/24+x*(-1/120+x/720)))
-        ramp=finite_product(resistance,slope,time,x,polynomial)
-    result=initial*math.exp(-x)+finite_product(resistance,q0,gain)+ramp
+        phi1,phi2=small_step_factors(x)
+        ramp=finite_product(slope,time,time,phi2,divisor=compliance)
+        constant=finite_product(q0,time,phi1,divisor=compliance)
+    result=initial*math.exp(-x)+constant+ramp
     if not math.isfinite(result):raise ValueError('representable analytic pressure required')
     return result
 

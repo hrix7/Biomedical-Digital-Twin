@@ -930,4 +930,4 @@ Generated from `config.json` by `pipeline.py`. Metrics are computed, never hand-
 }
 ```
 
-Result SHA-256: `8e1c68c0bcdb6bd24fd8f69a75e9b7b186518fa28a61ad37ca5e5aaa21487a8a`
+Result SHA-256: `78a7baa0d3df83e42baf52566c4819784db297dc3f751e009a3535cd2b80287c`

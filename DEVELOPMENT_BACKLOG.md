@@ -126,3 +126,9 @@ Next: review model assumptions and documented public release provenance before i
 Use exponent-scaled products for ramp and constant-flow contributions before multiplication underflows. Independent decimal/leading-term fixtures preserve tiny but representable pressures. Time/time-constant ratio underflow remains a numerical-domain limitation; no claim of arbitrary-precision simulation.
 
 Next: continue meaningful numerical/model checks and reviewed public-data prerequisites; no parameter/seed churn.
+
+## December 7 — Preserve forcing when dimensionless time underflows
+
+Refactored small-step analytic forcing into dt/C times stable entire-function factors, and added exponent-scaled division without forming an unrepresentable inverse. The step and linear-ramp paths now preserve finite contributions even if time/(R*C) rounds to zero. Degree-four factors on [0,1e-3) retain the zero limit; independent 80-digit Decimal exponential fixtures check interior and switch-adjacent values. Existing primary forcing, calibration split/grid and seeds unchanged. This is finite arithmetic support, not arbitrary-precision/physiological/clinical validation; time constants and final values must still be representable.
+
+Next: continue reviewing numerical domains and suitable paired flow/pressure public-data prerequisites; no arbitrary generator churn.

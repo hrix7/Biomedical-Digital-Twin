@@ -132,3 +132,11 @@ Use exponent-scaled products for ramp and constant-flow contributions before mul
 Next: continue meaningful numerical/model checks and reviewed public-data prerequisites; no parameter/seed churn.
 
 Validation: 49 full tests passed, including the new independent regression fixture(s). Pipeline generation and independent --verify passed before publication. Scoped source/test diff and whitespace checks passed; existing workflow policy tests passed. Workflows/pins/permissions unchanged. No seeds, scientific acceptance criteria, primary data or holdout sets changed; no clinical claim.
+
+## December 7 — Preserve forcing when dimensionless time underflows
+
+Refactored small-step analytic forcing into dt/C times stable entire-function factors, and added exponent-scaled division without forming an unrepresentable inverse. The step and linear-ramp paths now preserve finite contributions even if time/(R*C) rounds to zero. Degree-four factors on [0,1e-3) retain the zero limit; independent 80-digit Decimal exponential fixtures check interior and switch-adjacent values. Existing primary forcing, calibration split/grid and seeds unchanged. This is finite arithmetic support, not arbitrary-precision/physiological/clinical validation; time constants and final values must still be representable.
+
+Next: continue reviewing numerical domains and suitable paired flow/pressure public-data prerequisites; no arbitrary generator churn.
+
+Validation: 52 full unittest tests passed, including dimensionless-underflow, scaled-division and independent 80-digit Decimal fixtures. Generated artifacts and independent --verify passed; diff/whitespace review passed. Workflows/pins/permissions unchanged and existing policy tests passed. Primary seeds/data/calibration split unchanged.

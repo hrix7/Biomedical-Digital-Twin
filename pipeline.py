@@ -115,8 +115,14 @@ def exact_grid_minimizers(grid):
     calibration_profiles(grid)  # reuse the validated finite unique-pair contract
     best=min(row[0] for row in grid)
     pairs=sorted((r,c) for loss,r,c in grid if loss==best)
+    bounds={key:dict(minimum=min(row[index] for row in grid),maximum=max(row[index] for row in grid))
+            for key,index in [('R',1),('C',2)]}
+    contact={key:{side:any(pair[index]==bound for pair in pairs) for side,bound in limits.items()}
+             for index,(key,limits) in enumerate(bounds.items())}
     return dict(count=len(pairs),parameter_pairs=[dict(R=r,C=c) for r,c in pairs],
-                method='All exactly equal minimum-loss grid pairs; no tolerance, interpolation, confidence region or holdout selection. Existing deterministic first-pair fit unchanged.')
+                sampled_bounds=bounds,boundary_contact=contact,
+                all_minimizers_interior=not any(flag for sides in contact.values() for flag in sides.values()),
+                method='All exactly equal minimum-loss grid pairs and contact with sampled coordinate bounds. Boundary contact may indicate grid truncation; an interior minimum does not establish identifiability or a global optimum. No tolerance, interpolation, confidence region or holdout selection. Existing deterministic first-pair fit unchanged.')
 
 def calibration_residuals(observed,predicted):
     if len(observed)!=len(predicted) or not observed:

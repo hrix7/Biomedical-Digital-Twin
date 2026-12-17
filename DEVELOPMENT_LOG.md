@@ -140,3 +140,8 @@ Refactored small-step analytic forcing into dt/C times stable entire-function fa
 Next: continue reviewing numerical domains and suitable paired flow/pressure public-data prerequisites; no arbitrary generator churn.
 
 Validation: 52 full unittest tests passed, including dimensionless-underflow, scaled-division and independent 80-digit Decimal fixtures. Generated artifacts and independent --verify passed; diff/whitespace review passed. Workflows/pins/permissions unchanged and existing policy tests passed. Primary seeds/data/calibration split unchanged.
+
+## December 17 — Calibration grid-boundary diagnostic
+Exact minimizer summaries now include sampled R/C bounds, whether any tied minimizer touches each lower/upper bound, and whether all minimizers are interior. This exposes a possible truncated search without adding a tolerance or changing fit selection. Interior status does not establish identifiability, uncertainty or global optimality; bounds describe sampled coordinates, including sparse grids. Independent interior/edge/tied/singleton fixtures added. Existing fits, synthetic data and calibration losses unchanged. Next: review bounded-search/model-mismatch evidence and paired flow/pressure provenance before expanding calibration.
+
+Validation: 56 full unit tests passed; pipeline generation and deterministic checksum verification passed. Compared prior/current JSON: synthetic data hash, selected fit, every other metric and exact minimizer pairs unchanged. Existing selected-fit boundary flag preserved; new summary covers every exact tie.

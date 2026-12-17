@@ -97,3 +97,6 @@ Refit the same finite grid after additive -1, 0 and +1 mmHg offsets on calibrati
 ### November 26 development
 
 Require a nonempty finite loss/R/C grid, nonnegative loss, positive parameters and unique parameter pairs before forming loss profiles. Reject NaN/Infinity, invalid shapes and ambiguous duplicate pairs. Hand-grid and zero-loss/permutation cases retain valid behavior. No confidence-region or clinical claim.
+
+## December 17 — Calibration grid-boundary diagnostic
+Exact minimizer summaries now include sampled R/C bounds, whether any tied minimizer touches each lower/upper bound, and whether all minimizers are interior. This exposes a possible truncated search without adding a tolerance or changing fit selection. Interior status does not establish identifiability, uncertainty or global optimality; bounds describe sampled coordinates, including sparse grids. Independent interior/edge/tied/singleton fixtures added. Existing fits, synthetic data and calibration losses unchanged. Next: review bounded-search/model-mismatch evidence and paired flow/pressure provenance before expanding calibration.

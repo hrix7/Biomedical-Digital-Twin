@@ -35,14 +35,35 @@ Generated from `config.json` by `pipeline.py`. Metrics are computed, never hand-
     "method": "Predeclared additive calibration-observation offsets -1, 0, +1 mmHg; refit the same finite grid using calibration inputs only. A systematic-bias sensitivity probe, not bootstrap uncertainty, a confidence region or patient sensor validation. Holdout observations do not select parameters."
   },
   "calibration_exact_minimizers": {
+    "all_minimizers_interior": true,
+    "boundary_contact": {
+      "C": {
+        "maximum": false,
+        "minimum": false
+      },
+      "R": {
+        "maximum": false,
+        "minimum": false
+      }
+    },
     "count": 1,
-    "method": "All exactly equal minimum-loss grid pairs; no tolerance, interpolation, confidence region or holdout selection. Existing deterministic first-pair fit unchanged.",
+    "method": "All exactly equal minimum-loss grid pairs and contact with sampled coordinate bounds. Boundary contact may indicate grid truncation; an interior minimum does not establish identifiability or a global optimum. No tolerance, interpolation, confidence region or holdout selection. Existing deterministic first-pair fit unchanged.",
     "parameter_pairs": [
       {
         "C": 1.5,
         "R": 1.2
       }
-    ]
+    ],
+    "sampled_bounds": {
+      "C": {
+        "maximum": 2,
+        "minimum": 1
+      },
+      "R": {
+        "maximum": 1.6,
+        "minimum": 0.8
+      }
+    }
   },
   "calibration_grid": [
     {
@@ -930,4 +951,4 @@ Generated from `config.json` by `pipeline.py`. Metrics are computed, never hand-
 }
 ```
 
-Result SHA-256: `78a7baa0d3df83e42baf52566c4819784db297dc3f751e009a3535cd2b80287c`
+Result SHA-256: `f3ee0d576bd0d2f374a7b07f7efa7af4d4b3b522a81603ed5dcbb792482ae052`

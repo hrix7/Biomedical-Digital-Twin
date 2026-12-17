@@ -57,14 +57,35 @@
       "method": "Predeclared additive calibration-observation offsets -1, 0, +1 mmHg; refit the same finite grid using calibration inputs only. A systematic-bias sensitivity probe, not bootstrap uncertainty, a confidence region or patient sensor validation. Holdout observations do not select parameters."
     },
     "calibration_exact_minimizers": {
+      "all_minimizers_interior": true,
+      "boundary_contact": {
+        "C": {
+          "maximum": false,
+          "minimum": false
+        },
+        "R": {
+          "maximum": false,
+          "minimum": false
+        }
+      },
       "count": 1,
-      "method": "All exactly equal minimum-loss grid pairs; no tolerance, interpolation, confidence region or holdout selection. Existing deterministic first-pair fit unchanged.",
+      "method": "All exactly equal minimum-loss grid pairs and contact with sampled coordinate bounds. Boundary contact may indicate grid truncation; an interior minimum does not establish identifiability or a global optimum. No tolerance, interpolation, confidence region or holdout selection. Existing deterministic first-pair fit unchanged.",
       "parameter_pairs": [
         {
           "C": 1.5,
           "R": 1.2
         }
-      ]
+      ],
+      "sampled_bounds": {
+        "C": {
+          "maximum": 2,
+          "minimum": 1
+        },
+        "R": {
+          "maximum": 1.6,
+          "minimum": 0.8
+        }
+      }
     },
     "calibration_grid": [
       {
@@ -952,5 +973,5 @@
   },
   "project": "Biomedical-Digital-Twin",
   "schema_version": 1,
-  "source_sha256": "cb24b78d75b1ab29a53f3cfe2ad0489e8463c6ae852df902749a1b85c5e36e6b"
+  "source_sha256": "7c1b6f494a46c172565bfd829d728129952110054656d4c1b9f5386252e0f0b8"
 }
